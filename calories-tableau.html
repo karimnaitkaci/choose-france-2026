@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calories et macronutriments</title>
+<style>
+:root{--ink:#222;--mu:#666;--line:#e3ded6;--bg:#faf8f5;--or:#e36414;--card:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 20px 40px}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:18px}
+h1{margin:0;font-size:34px;line-height:1.1}
+.sous{margin:6px 0 0;color:var(--mu)}
+button{font:inherit;font-size:18px;padding:12px 22px;border:0;border-radius:8px;background:var(--or);color:#fff;cursor:pointer;min-height:48px}
+button:hover{background:#c4520c}
+button:focus-visible{outline:3px solid #222;outline-offset:2px}
+.legende{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:20px;font-size:16px}
+.badge{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:#e6f4ea;color:#1e6b34;border:1px solid #b7dfc2;white-space:nowrap}
+.badge.est{background:#f3f1ee;color:#666;border-color:#ddd8d0}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.carte{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;break-inside:avoid;page-break-inside:avoid}
+.pic{line-height:1;flex:none}
+.corps{flex:1;min-width:0}
+.nom{margin:0;font-size:19px;font-weight:700;line-height:1.25}
+.portion{margin:3px 0 8px;color:var(--mu);font-size:15px}
+.kcal{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.kcal b{font-size:32px;color:var(--or);line-height:1}
+.kcal span{color:var(--or);font-weight:600}
+.macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.macro{border:1px solid var(--line);border-radius:8px;padding:5px 4px;text-align:center;background:#fcfbf9}
+.macro small{display:block;font-size:12px;color:var(--mu)}
+.macro strong{font-size:16px}
+.bandeau{display:flex;gap:10px;flex-wrap:wrap;font-size:30px;margin:4px 0 0}
+.bandeau span{display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#fff;border:1px solid var(--line)}
+.pic{display:grid;place-items:center;width:84px;height:84px;border-radius:20px;background:var(--teinte,#fdeee3);font-size:46px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.05)}
+.pic.duo{font-size:34px;letter-spacing:-6px}
+.carte{border-top:5px solid var(--accent,#e36414)}
+.macro.p{background:#fdecec;border-color:#f4c7c7}.macro.p strong{color:#b3261e}
+.macro.gl{background:#fff5dc;border-color:#f2dc9c}.macro.gl strong{color:#9a6a00}
+.macro.l{background:#e8f1fb;border-color:#bdd5ef}.macro.l strong{color:#1f5d9e}
+.barre{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px;background:#eee}
+.barre i{display:block;height:100%}
+.barre .p{background:#e57373}.barre .gl{background:#f2c14e}.barre .l{background:#64a0de}
+.cle{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mu)}
+.cle i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--mu);font-size:14px}
+footer ul{margin:6px 0 0;padding-left:20px}
+@media print{
+  @page{margin:12mm}
+  body{background:#fff;font-size:13px}
+  main{padding:0;max-width:none}
+  .noprint{display:none!important}
+  h1{font-size:26px}
+  .grille{grid-template-columns:repeat(3,1fr);gap:10px}
+  .carte{padding:10px;border-color:#bbb}
+  .pic{width:62px;height:62px;font-size:34px;border-radius:14px}.pic.duo{font-size:26px}
+  .kcal b{font-size:24px}
+  .carte,.legende,footer{break-inside:avoid;page-break-inside:avoid}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div>
+    <h1>Calories et macronutriments</h1>
+    <p class="sous">Repères par portion pour mieux suivre son alimentation</p>
+    <div class="bandeau" aria-hidden="true"><span>🍞</span><span>🥩</span><span>🍚</span><span>🥐</span><span>🧀</span></div>
+  </div>
+  <button class="noprint" onclick="window.print()">Imprimer</button>
+</header>
+
+<div class="legende">
+  <span><span class="badge">vérifié</span> valeur relevée sur une fiche nutritionnelle en ligne</span>
+  <span><span class="badge est">estimation</span> les autres valeurs sont des estimations pour la portion indiquée</span>
+  <span class="cle"><span><i style="background:#e57373"></i>Protéines</span><span><i style="background:#f2c14e"></i>Glucides</span><span><i style="background:#64a0de"></i>Lipides</span> <span>(la barre montre d’où viennent les calories)</span></span>
+</div>
+
+<section class="grille" id="grille"></section>
+
+<footer>
+  <strong>Notes</strong>
+  <ul>
+    <li>La biscotte Crisp Crops n’a que des valeurs génériques : lire l’emballage pour les chiffres exacts.</li>
+    <li>Les estimations varient selon la recette et la cuisson.</li>
+    <li>Sources des valeurs vérifiées : FatSecret (Carré frais 0 %, Kiri, Caprice des dieux) et Yazio (biscotte).</li>
+  </ul>
+</footer>
+</main>
+
+<script>
+{
+  // aliment, pictogramme, portion, kcal, protéines, glucides, lipides, vérifié
+  const couleurs = {"🍞":["#fbeed9","#d9902b"],"🍞🍞":["#fbeed9","#d9902b"],"🥩":["#fbe3e1","#c0392b"],"🍚":["#eef3e6","#7a9a3a"],"🥐":["#fdf0d6","#e0a526"],"🧀":["#fff6d1","#d4a017"]};
+  const aliments = [
+    ["Tartine beurre sur biscotte Crisp Crops", "🍞", "1 biscotte + ~5 g beurre", "~65", "0,7", "5,2", "4,8", false],
+    ["2 tartines beurre sur Crisp Crops", "🍞🍞", "2 biscottes + ~10 g beurre", "~135", "1,4", "10,4", "9,6", false],
+    ["Steak, taille normale", "🥩", "~150 g", "~295", "~40", "~0", "~15", false],
+    ["Riz cuit avec une noisette de beurre", "🍚", "~200 g + ~5 g beurre", "~290", "~5", "~56", "~5", false],
+    ["Riz cuit sans beurre", "🍚", "~200 g", "~250", "~5", "~56", "~1", false],
+    ["Croissant au beurre", "🥐", "~60 g", "~255", "~5", "~27", "", false]
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const g = v => v === "" ? "—" : esc(v) + " g";
+  const num = v => parseFloat(String(v).replace("~","").replace(",", ".")) || 0;
+  const barre = (p, gl, l) => {
+    const k = [num(p) * 4, num(gl) * 4, num(l) * 9], t = k[0] + k[1] + k[2] || 1;
+    return `<div class="barre" aria-hidden="true">${["p","gl","l"].map((c, i) => `<i class="${c}" style="width:${(k[i] / t * 100).toFixed(1)}%"></i>`).join("")}</div>`;
+  };
+  document.getElementById("grille").innerHTML = aliments.map(([nom, pic, portion, kcal, p, gl, l, ok]) => `
+    <article class="carte" style="--teinte:${(couleurs[pic]||["#fdeee3"])[0]};--accent:${(couleurs[pic]||[0,"#e36414"])[1]}">
+      <div class="pic${[...pic].length > 1 ? " duo" : ""}" aria-hidden="true">${esc(pic)}</div>
+      <div class="corps">
+        <h2 class="nom">${esc(nom)}</h2>
+        <p class="portion">${esc(portion)} · <span class="badge${ok ? "" : " est"}">${ok ? "vérifié" : "estimation"}</span></p>
+        <div class="kcal"><b>${esc(kcal)}</b><span>kcal</span></div>
+        <div class="macros">
+          <div class="macro p"><small>Protéines</small><strong>${g(p)}</strong></div>
+          <div class="macro gl"><small>Glucides</small><strong>${g(gl)}</strong></div>
+          <div class="macro l"><small>Lipides</small><strong>${g(l)}</strong></div>
+        </div>
+        ${[p, gl, l].includes("") ? "" : barre(p, gl, l)}
+      </div>
+    </article>`).join("");
+}
+</script>
+</body>
+</html>

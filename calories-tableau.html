@@ -35,6 +35,8 @@ button:focus-visible{outline:3px solid #222;outline-offset:2px}
 .bandeau span{display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#fff;border:1px solid var(--line)}
 .pic{display:grid;place-items:center;width:84px;height:84px;border-radius:20px;background:var(--teinte,#fdeee3);font-size:46px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.05)}
 .pic.duo{font-size:34px;letter-spacing:-6px}
+.pic svg{width:100%;height:100%;display:block}
+.pic.ill{padding:4px}
 .carte{border-top:5px solid var(--accent,#e36414)}
 .macro.p{background:#fdecec;border-color:#f4c7c7}.macro.p strong{color:#b3261e}
 .macro.gl{background:#fff5dc;border-color:#f2dc9c}.macro.gl strong{color:#9a6a00}
@@ -93,15 +95,36 @@ footer ul{margin:6px 0 0;padding-left:20px}
 <script>
 {
   // aliment, pictogramme, portion, kcal, protéines, glucides, lipides, vérifié
-  const couleurs = {"🍞":["#fbeed9","#d9902b"],"🍞🍞":["#fbeed9","#d9902b"],"🥩":["#fbe3e1","#c0392b"],"🍚":["#eef3e6","#7a9a3a"],"🥐":["#fdf0d6","#e0a526"],"🧀":["#fff6d1","#d4a017"]};
+  const couleurs = {"knacke1":["#fbeed9","#c98a3e"],"knacke2":["#fbeed9","#c98a3e"],"🍞":["#fbeed9","#d9902b"],"🍞🍞":["#fbeed9","#d9902b"],"🥩":["#fbe3e1","#c0392b"],"🍚":["#eef3e6","#7a9a3a"],"🥐":["#fdf0d6","#e0a526"],"🧀":["#fff6d1","#d4a017"]};
   const aliments = [
-    ["Tartine beurre sur biscotte Crisp Crops", "🍞", "1 biscotte + ~5 g beurre", "~65", "0,7", "5,2", "4,8", false],
-    ["2 tartines beurre sur Crisp Crops", "🍞🍞", "2 biscottes + ~10 g beurre", "~135", "1,4", "10,4", "9,6", false],
+    ["Tartine beurre sur biscotte Crisp Crops", "knacke1", "1 biscotte + ~5 g beurre", "~65", "0,7", "5,2", "4,8", false],
+    ["2 tartines beurre sur Crisp Crops", "knacke2", "2 biscottes + ~10 g beurre", "~135", "1,4", "10,4", "9,6", false],
     ["Steak, taille normale", "🥩", "~150 g", "~295", "~40", "~0", "~15", false],
     ["Riz cuit avec une noisette de beurre", "🍚", "~200 g + ~5 g beurre", "~290", "~5", "~56", "~5", false],
     ["Riz cuit sans beurre", "🍚", "~200 g", "~250", "~5", "~56", "~1", false],
     ["Croissant au beurre", "🥐", "~60 g", "~255", "~5", "~27", "", false]
   ];
+  // Illustration : biscotte suédoise croustillante (type knäckebröd) tartinée de beurre
+  const knacke = (x, y, r) => {
+    let trous = "";
+    for (let i = 0; i < 6; i++) for (let j = 0; j < 9; j++)
+      trous += `<circle cx="${8 + i * 7.6 + (j % 2) * 3.8}" cy="${7 + j * 6.4}" r="1.25"/>`;
+    return `<g transform="translate(${x} ${y}) rotate(${r} 25 31)">
+      <rect x="2" y="3" width="50" height="62" rx="5" fill="#000" opacity=".12"/>
+      <rect x="0" y="0" width="50" height="62" rx="5" fill="#c98a3e"/>
+      <rect x="2" y="2" width="46" height="58" rx="4" fill="#dda45a"/>
+      <g fill="#a86a28" opacity=".55">${trous}</g>
+      <path d="M4 7 C9 4,15 8,21 5 S33 4,38 7 S46 6,46 11 L46 33 C41 36,37 31,31 35 S20 33,15 37 S6 34,4 31 Z" fill="#fbe7a1"/>
+      <path d="M4 7 C9 4,15 8,21 5 S33 4,38 7 S46 6,46 11 L46 33 C41 36,37 31,31 35 S20 33,15 37 S6 34,4 31 Z" fill="none" stroke="#e9c96a" stroke-width="1"/>
+      <path d="M9 12 C15 10,22 13,28 11" stroke="#fff8d6" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M12 22 C18 20,25 23,33 20" stroke="#fff8d6" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="36" cy="26" rx="5" ry="3" fill="#fff3c2"/>
+    </g>`;
+  };
+  const illus = {
+    "knacke1": `<svg viewBox="0 0 76 76" role="img" aria-label="Biscotte croustillante beurrée">${knacke(13, 6, -6)}</svg>`,
+    "knacke2": `<svg viewBox="0 0 76 76" role="img" aria-label="Deux biscottes croustillantes beurrées">${knacke(2, 10, -12)}${knacke(21, 7, 7)}</svg>`
+  };
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const g = v => v === "" ? "—" : esc(v) + " g";
   const num = v => parseFloat(String(v).replace("~","").replace(",", ".")) || 0;
@@ -111,7 +134,7 @@ footer ul{margin:6px 0 0;padding-left:20px}
   };
   document.getElementById("grille").innerHTML = aliments.map(([nom, pic, portion, kcal, p, gl, l, ok]) => `
     <article class="carte" style="--teinte:${(couleurs[pic]||["#fdeee3"])[0]};--accent:${(couleurs[pic]||[0,"#e36414"])[1]}">
-      <div class="pic${[...pic].length > 1 ? " duo" : ""}" aria-hidden="true">${esc(pic)}</div>
+      ${illus[pic] ? `<div class="pic ill">${illus[pic]}</div>` : `<div class="pic${[...pic].length > 1 ? " duo" : ""}" aria-hidden="true">${esc(pic)}</div>`}
       <div class="corps">
         <h2 class="nom">${esc(nom)}</h2>
         <p class="portion">${esc(portion)} · <span class="badge${ok ? "" : " est"}">${ok ? "vérifié" : "estimation"}</span></p>

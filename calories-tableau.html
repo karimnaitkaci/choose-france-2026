@@ -15,12 +15,18 @@ h1{margin:0;font-size:34px;line-height:1.1}
 button{font:inherit;font-size:18px;padding:12px 22px;border:0;border-radius:8px;background:var(--or);color:#fff;cursor:pointer;min-height:48px}
 button:hover{background:#c4520c}
 button:focus-visible{outline:3px solid #222;outline-offset:2px}
+.bandeau{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0}
+.bandeau span{display:block;width:54px;height:54px;border-radius:50%;background:#fff;border:1px solid var(--line);padding:3px}
+.bandeau svg{width:100%;height:100%;display:block}
 .legende{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 16px;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:20px;font-size:16px}
 .badge{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;background:#e6f4ea;color:#1e6b34;border:1px solid #b7dfc2;white-space:nowrap}
 .badge.est{background:#f3f1ee;color:#666;border-color:#ddd8d0}
-.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
-.carte{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;break-inside:avoid;page-break-inside:avoid}
-.pic{line-height:1;flex:none}
+.cle{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mu)}
+.cle i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.carte{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--accent,#e36414);border-radius:12px;padding:16px;break-inside:avoid;page-break-inside:avoid}
+.pic{flex:none;width:100px;height:100px;border-radius:20px;background:radial-gradient(circle at 50% 40%,#fff 0%,var(--teinte,#fdeee3) 75%);box-shadow:inset 0 -6px 0 rgba(0,0,0,.05);padding:2px}
+.pic svg{width:100%;height:100%;display:block}
 .corps{flex:1;min-width:0}
 .nom{margin:0;font-size:19px;font-weight:700;line-height:1.25}
 .portion{margin:3px 0 8px;color:var(--mu);font-size:15px}
@@ -28,24 +34,15 @@ button:focus-visible{outline:3px solid #222;outline-offset:2px}
 .kcal b{font-size:32px;color:var(--or);line-height:1}
 .kcal span{color:var(--or);font-weight:600}
 .macros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.macro{border:1px solid var(--line);border-radius:8px;padding:5px 4px;text-align:center;background:#fcfbf9}
+.macro{border:1px solid var(--line);border-radius:8px;padding:5px 4px;text-align:center}
 .macro small{display:block;font-size:12px;color:var(--mu)}
 .macro strong{font-size:16px}
-.bandeau{display:flex;gap:10px;flex-wrap:wrap;font-size:30px;margin:4px 0 0}
-.bandeau span{display:inline-grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#fff;border:1px solid var(--line)}
-.pic{display:grid;place-items:center;width:84px;height:84px;border-radius:20px;background:var(--teinte,#fdeee3);font-size:46px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.05)}
-.pic.duo{font-size:34px;letter-spacing:-6px}
-.pic svg{width:100%;height:100%;display:block}
-.pic.ill{padding:4px}
-.carte{border-top:5px solid var(--accent,#e36414)}
 .macro.p{background:#fdecec;border-color:#f4c7c7}.macro.p strong{color:#b3261e}
 .macro.gl{background:#fff5dc;border-color:#f2dc9c}.macro.gl strong{color:#9a6a00}
 .macro.l{background:#e8f1fb;border-color:#bdd5ef}.macro.l strong{color:#1f5d9e}
 .barre{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px;background:#eee}
 .barre i{display:block;height:100%}
 .barre .p{background:#e57373}.barre .gl{background:#f2c14e}.barre .l{background:#64a0de}
-.cle{display:flex;gap:14px;flex-wrap:wrap;font-size:14px;color:var(--mu)}
-.cle i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--mu);font-size:14px}
 footer ul{margin:6px 0 0;padding-left:20px}
 @media print{
@@ -54,9 +51,10 @@ footer ul{margin:6px 0 0;padding-left:20px}
   main{padding:0;max-width:none}
   .noprint{display:none!important}
   h1{font-size:26px}
+  .bandeau span{width:40px;height:40px}
   .grille{grid-template-columns:repeat(3,1fr);gap:10px}
   .carte{padding:10px;border-color:#bbb}
-  .pic{width:62px;height:62px;font-size:34px;border-radius:14px}.pic.duo{font-size:26px}
+  .pic{width:70px;height:70px;border-radius:14px}
   .kcal b{font-size:24px}
   .carte,.legende,footer{break-inside:avoid;page-break-inside:avoid}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -64,12 +62,47 @@ footer ul{margin:6px 0 0;padding-left:20px}
 </style>
 </head>
 <body>
+<!-- Dégradés et filtres partagés par toutes les illustrations -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="f-grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .35  0 0 0 0 .18  0 0 0 0 .05  0 0 0 1.1 -.45" result="d"/>
+      <feComposite in="d" in2="SourceGraphic" operator="in" result="dd"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dd"/></feMerge>
+    </filter>
+    <filter id="f-grain-fin" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="1" seed="9" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 .3  0 0 0 0 .12  0 0 0 0 .05  0 0 0 .9 -.4" result="d"/>
+      <feComposite in="d" in2="SourceGraphic" operator="in" result="dd"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="dd"/></feMerge>
+    </filter>
+    <filter id="f-ombre" x="-20%" y="-20%" width="140%" height="150%">
+      <feDropShadow dx="0" dy="2.2" stdDeviation="1.8" flood-color="#3a2410" flood-opacity=".35"/>
+    </filter>
+    <filter id="f-flou" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation=".7"/></filter>
+    <filter id="f-flou2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter>
+    <linearGradient id="g-knack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9bd75"/><stop offset=".55" stop-color="#d49a4f"/><stop offset="1" stop-color="#b9772f"/></linearGradient>
+    <linearGradient id="g-beurre" x1="0" y1="0" x2=".3" y2="1"><stop offset="0" stop-color="#fff7cf"/><stop offset=".5" stop-color="#fbe8a0"/><stop offset="1" stop-color="#f3d777"/></linearGradient>
+    <radialGradient id="g-steak" cx=".42" cy=".38" r=".7"><stop offset="0" stop-color="#8f4524"/><stop offset=".6" stop-color="#6b2f16"/><stop offset="1" stop-color="#3e180a"/></radialGradient>
+    <linearGradient id="g-gras" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4dcb4"/><stop offset="1" stop-color="#c99557"/></linearGradient>
+    <radialGradient id="g-assiette" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#ffffff"/><stop offset=".75" stop-color="#f1f1f1"/><stop offset="1" stop-color="#d6d6d6"/></radialGradient>
+    <linearGradient id="g-bol" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd5dc"/><stop offset=".35" stop-color="#ffffff"/><stop offset=".7" stop-color="#f1f3f5"/><stop offset="1" stop-color="#b9c1ca"/></linearGradient>
+    <radialGradient id="g-riz" cx=".45" cy=".35" r=".75"><stop offset="0" stop-color="#ffffff"/><stop offset=".7" stop-color="#f3efe5"/><stop offset="1" stop-color="#ddd5c3"/></radialGradient>
+    <radialGradient id="g-crois" cx=".4" cy=".25" r=".85"><stop offset="0" stop-color="#ffd98f"/><stop offset=".35" stop-color="#eaa64c"/><stop offset=".75" stop-color="#bf7024"/><stop offset="1" stop-color="#8c4a14"/></radialGradient>
+    <linearGradient id="g-msemen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6d491"/><stop offset=".6" stop-color="#e5b064"/><stop offset="1" stop-color="#c98a3c"/></linearGradient>
+    <radialGradient id="g-tache"><stop offset="0" stop-color="#93531a" stop-opacity=".75"/><stop offset=".6" stop-color="#a96726" stop-opacity=".35"/><stop offset="1" stop-color="#b8742d" stop-opacity="0"/></radialGradient>
+    <radialGradient id="g-sfenj" cx=".4" cy=".32" r=".8"><stop offset="0" stop-color="#f7cf82"/><stop offset=".4" stop-color="#dc9c48"/><stop offset=".8" stop-color="#b06b25"/><stop offset="1" stop-color="#7e4513"/></radialGradient>
+    <linearGradient id="g-reflet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  </defs>
+</svg>
+
 <main>
 <header>
   <div>
     <h1>Calories et macronutriments</h1>
     <p class="sous">Repères par portion pour mieux suivre son alimentation</p>
-    <div class="bandeau" aria-hidden="true"><span>🍞</span><span>🥩</span><span>🍚</span><span>🥐</span><span>🧀</span></div>
+    <div class="bandeau" id="bandeau" aria-hidden="true"></div>
   </div>
   <button class="noprint" onclick="window.print()">Imprimer</button>
 </header>
@@ -87,6 +120,7 @@ footer ul{margin:6px 0 0;padding-left:20px}
   <ul>
     <li>La biscotte Crisp Crops n’a que des valeurs génériques : lire l’emballage pour les chiffres exacts.</li>
     <li>Les estimations varient selon la recette et la cuisson.</li>
+    <li>Msemen et sfenj : moyennes d’après la fiche générique FatSecret ; les valeurs changent beaucoup selon la quantité d’huile ou de beurre et la taille de la pièce.</li>
     <li>Sources des valeurs vérifiées : FatSecret (Carré frais 0 %, Kiri, Caprice des dieux) et Yazio (biscotte).</li>
   </ul>
 </footer>
@@ -94,47 +128,185 @@ footer ul{margin:6px 0 0;padding-left:20px}
 
 <script>
 {
-  // aliment, pictogramme, portion, kcal, protéines, glucides, lipides, vérifié
-  const couleurs = {"knacke1":["#fbeed9","#c98a3e"],"knacke2":["#fbeed9","#c98a3e"],"🍞":["#fbeed9","#d9902b"],"🍞🍞":["#fbeed9","#d9902b"],"🥩":["#fbe3e1","#c0392b"],"🍚":["#eef3e6","#7a9a3a"],"🥐":["#fdf0d6","#e0a526"],"🧀":["#fff6d1","#d4a017"]};
+  // ---------- Outils de dessin ----------
+  const rng = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  const f = n => n.toFixed(1);
+  // Contour irrégulier et lissé (pour viande, pâte, beignet…)
+  const blob = (cx, cy, rx, ry, amp, seed, n = 22) => {
+    const R = rng(seed), p = [];
+    for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, k = 1 + (R() - .5) * amp; p.push([cx + Math.cos(a) * rx * k, cy + Math.sin(a) * ry * k]); }
+    const m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+    let d = `M${f(m(p[n - 1], p[0])[0])} ${f(m(p[n - 1], p[0])[1])}`;
+    for (let i = 0; i < n; i++) { const q = m(p[i], p[(i + 1) % n]); d += `Q${f(p[i][0])} ${f(p[i][1])} ${f(q[0])} ${f(q[1])}`; }
+    return d + "Z";
+  };
+  let uid = 0;
+
+  // ---------- Biscotte suédoise croustillante beurrée ----------
+  const knacke = (x, y, rot, seed) => {
+    const R = rng(seed); let creux = "";
+    for (let j = 0; j < 8; j++) for (let i = 0; i < 5; i++) {
+      const cx = 8 + i * 8 + (j % 2) * 4 + (R() - .5) * 1.4, cy = 7 + j * 7.4 + (R() - .5) * 1.4;
+      creux += `<ellipse cx="${f(cx)}" cy="${f(cy + .9)}" rx="1.7" ry=".8" fill="#f6d79a" opacity=".55"/><ellipse cx="${f(cx)}" cy="${f(cy)}" rx="1.5" ry="1.15" fill="#7c4719" opacity=".75"/>`;
+    }
+    const beurre = "M3 5 C8 2,14 6,20 3 S31 2,36 5 S45 3,45 8 L45 30 C42 34,38 29,33 33 S24 31,19 36 S9 33,6 37 S3 33,3 29 Z";
+    return `<g transform="translate(${x} ${y}) rotate(${rot} 24 32)">
+      <g filter="url(#f-ombre)"><rect width="48" height="64" rx="3" fill="#b06e2c"/></g>
+      <rect x="1" y="1" width="46" height="62" rx="2.5" fill="url(#g-knack)" filter="url(#f-grain)"/>
+      ${creux}
+      <rect x="1" y="1" width="46" height="62" rx="2.5" fill="none" stroke="#9c5f24" stroke-width="1.1" opacity=".7"/>
+      <path d="${beurre}" fill="url(#g-beurre)" opacity=".96"/>
+      <path d="${beurre}" fill="none" stroke="#e6c25c" stroke-width=".8"/>
+      <path d="M7 10 C14 8,20 12,28 9 S38 8,41 11" stroke="#f0d27a" stroke-width="1.2" fill="none" opacity=".8"/>
+      <path d="M6 18 C13 16,22 20,30 17 S38 16,42 19" stroke="#f0d27a" stroke-width="1.1" fill="none" opacity=".7"/>
+      <path d="M8 24 C15 22,23 26,33 23" stroke="#f0d27a" stroke-width="1" fill="none" opacity=".6"/>
+      <path d="M8 8 C14 6,19 9,25 7" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".85"/>
+      <path d="M11 15 C17 13,24 16,30 14" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".6"/>
+      <ellipse cx="36" cy="22" rx="4" ry="2.2" fill="#fff" opacity=".55"/>
+    </g>`;
+  };
+
+  // ---------- Steak grillé sur assiette ----------
+  const steak = () => {
+    const id = "cs" + (++uid), forme = blob(50, 57, 31, 20, .18, 11, 20);
+    let marques = "";
+    for (let i = 0; i < 5; i++) { const x = 22 + i * 13; marques += `<path d="M${x} 30 L${x + 22} 82" stroke="#2a1006" stroke-width="3.4" opacity=".85" filter="url(#f-flou)"/><path d="M${x + 3} 30 L${x + 25} 82" stroke="#b8642c" stroke-width="1.2" opacity=".45"/>`; }
+    return `<ellipse cx="50" cy="62" rx="47" ry="31" fill="#000" opacity=".12" filter="url(#f-flou2)"/>
+      <ellipse cx="50" cy="58" rx="47" ry="31" fill="url(#g-assiette)"/>
+      <ellipse cx="50" cy="58" rx="36" ry="23" fill="#fafafa" stroke="#e4e4e4" stroke-width="1"/>
+      <path d="${blob(50, 53, 32, 21, .2, 12, 20)}" fill="url(#g-gras)" filter="url(#f-grain-fin)"/>
+      <clipPath id="${id}"><path d="${forme}"/></clipPath>
+      <g filter="url(#f-ombre)"><path d="${forme}" fill="url(#g-steak)"/></g>
+      <g clip-path="url(#${id})"><rect x="10" y="25" width="80" height="60" fill="url(#g-steak)" filter="url(#f-grain)"/>${marques}
+        <ellipse cx="40" cy="46" rx="14" ry="6" fill="url(#g-reflet)" opacity=".35"/></g>
+      <path d="M33 47 C38 44,45 44,50 46" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".45"/>
+      <circle cx="62" cy="60" r="1.2" fill="#fff" opacity=".5"/><circle cx="45" cy="64" r=".9" fill="#fff" opacity=".4"/>`;
+  };
+
+  // ---------- Bol de riz (avec ou sans beurre) ----------
+  const riz = avecBeurre => {
+    const R = rng(21); let grains = "";
+    for (let k = 0; k < 320; k++) {
+      const x = 14 + R() * 72, y = 22 + R() * 30, h = 50 - 28 * (1 - ((x - 50) / 38) ** 2);
+      if (y < h + 1.5 || y > 51) continue;
+      grains += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="2.7" ry="1.15" transform="rotate(${f(R() * 180)} ${f(x)} ${f(y)})" fill="${R() > .3 ? "#fffdf7" : "#f1ece0"}" stroke="#d6cdb9" stroke-width=".35"/>`;
+    }
+    const beurre = avecBeurre ? `
+      <ellipse cx="55" cy="31" rx="13" ry="4.5" fill="#f7dd7c" opacity=".65" filter="url(#f-flou)"/>
+      <path d="M46 25 L55 21 L65 24 L56 28 Z" fill="#fff2b8"/>
+      <path d="M46 25 L56 28 L56 33 L46 30 Z" fill="#f2d36d"/>
+      <path d="M56 28 L65 24 L65 29 L56 33 Z" fill="#e7c252"/>
+      <path d="M48 25 L55 22.2" stroke="#fff" stroke-width="1" opacity=".8"/>` : "";
+    return `<ellipse cx="50" cy="90" rx="30" ry="5" fill="#000" opacity=".15" filter="url(#f-flou2)"/>
+      <path d="M12 50 Q14 20 50 18 Q86 20 88 50 Z" fill="url(#g-riz)"/>
+      ${grains}${beurre}
+      <path d="M9 50 Q10 84 50 88 Q90 84 91 50 Z" fill="url(#g-bol)"/>
+      <path d="M15 64 Q50 80 85 64" stroke="#3f6fb5" stroke-width="2.2" fill="none" opacity=".85"/>
+      <path d="M17 70 Q50 85 83 70" stroke="#3f6fb5" stroke-width=".9" fill="none" opacity=".6"/>
+      <ellipse cx="50" cy="50" rx="41" ry="3.2" fill="none" stroke="#e3e7ec" stroke-width="1.6"/>
+      <path d="M20 56 Q22 72 34 80" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>
+      <ellipse cx="50" cy="89" rx="16" ry="2.6" fill="#c7ced6"/>`;
+  };
+
+  // ---------- Croissant ----------
+  const croissant = () => {
+    const seg = [];
+    for (let k = 0; k <= 8; k++) {
+      const t = k / 8, deg = 192 + 156 * t, a = deg * Math.PI / 180, s = 5 + 12 * Math.sin(Math.PI * t) ** .8;
+      seg.push({ x: 50 + Math.cos(a) * 33, y: 78 + Math.sin(a) * 33, s, r: deg + 90 });
+    }
+    seg.sort((a, b) => a.s - b.s);
+    const corps = seg.map(g => `<g transform="translate(${f(g.x)} ${f(g.y)}) rotate(${f(g.r)})">
+        <ellipse rx="${f(g.s * .8)}" ry="${f(g.s * 1.1)}" fill="url(#g-crois)" stroke="#8c4a14" stroke-width=".6" filter="url(#f-grain)"/>
+        <path d="M${f(-g.s * .5)} ${f(-g.s * .35)} Q0 ${f(-g.s * .05)} ${f(g.s * .5)} ${f(-g.s * .35)}" stroke="#a65d1b" stroke-width=".7" fill="none" opacity=".7"/>
+        <path d="M${f(-g.s * .45)} ${f(g.s * .25)} Q0 ${f(g.s * .55)} ${f(g.s * .45)} ${f(g.s * .25)}" stroke="#a65d1b" stroke-width=".6" fill="none" opacity=".55"/>
+        <ellipse cx="${f(-g.s * .15)}" cy="${f(-g.s * .45)}" rx="${f(g.s * .22)}" ry="${f(g.s * .14)}" fill="#fff" opacity=".45"/>
+      </g>`).join("");
+    return `<ellipse cx="50" cy="74" rx="40" ry="7" fill="#000" opacity=".18" filter="url(#f-flou2)"/><g transform="translate(0 70) scale(1 .78) translate(0 -70)"><g filter="url(#f-ombre)">${corps}</g></g>`;
+  };
+
+  // ---------- Msemen (galette feuilletée carrée) ----------
+  const galette = (x, y, rot, seed) => {
+    const R = rng(seed); let taches = "";
+    for (let i = 0; i < 12; i++) taches += `<ellipse cx="${f(6 + R() * 48)}" cy="${f(6 + R() * 48)}" rx="${f(3 + R() * 5)}" ry="${f(2.5 + R() * 4)}" fill="url(#g-tache)"/>`;
+    const bord = "M2 4 Q15 0 30 2 Q45 0 58 3 Q61 16 59 30 Q61 45 57 58 Q44 61 30 58 Q15 61 3 57 Q-1 44 1 30 Q-1 16 2 4 Z";
+    return `<g transform="translate(${x} ${y}) rotate(${rot} 30 30)">
+      <g filter="url(#f-ombre)"><path d="${bord}" fill="#c88b3f"/></g>
+      <path d="${bord}" fill="url(#g-msemen)" filter="url(#f-grain)"/>
+      ${taches}
+      <path d="M12 12 Q30 10 48 12 Q50 30 48 48 Q30 50 12 48 Q10 30 12 12 Z" fill="none" stroke="#b87732" stroke-width="1.1" opacity=".55"/>
+      <path d="M21 21 Q30 20 39 21 Q40 30 39 39 Q30 40 21 39 Q20 30 21 21 Z" fill="none" stroke="#b87732" stroke-width=".9" opacity=".45"/>
+      <path d="${bord}" fill="none" stroke="#a96a26" stroke-width="1.2" opacity=".7"/>
+      <path d="M7 8 Q20 5 34 7" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".55"/>
+      <ellipse cx="42" cy="17" rx="6" ry="2.5" fill="#fff" opacity=".3"/>
+    </g>`;
+  };
+  const msemen = () => `<ellipse cx="50" cy="84" rx="38" ry="6" fill="#000" opacity=".15" filter="url(#f-flou2)"/>${galette(22, 14, 12, 5)}${galette(14, 24, -7, 8)}`;
+
+  // ---------- Sfenj (beignet maghrébin) ----------
+  const sfenj = () => {
+    const R = rng(33), ext = blob(50, 52, 39, 31, .18, 31, 26), int = blob(52, 49, 15, 11, .3, 32, 12);
+    let bulles = "";
+    for (let i = 0; i < 26; i++) {
+      const a = R() * Math.PI * 2, d = .45 + R() * .45, x = 50 + Math.cos(a) * 37 * d, y = 52 + Math.sin(a) * 29 * d;
+      bulles += `<circle cx="${f(x)}" cy="${f(y)}" r="${f(.8 + R() * 1.8)}" fill="${R() > .5 ? "#f8d899" : "#9a5a1d"}" opacity="${f(.35 + R() * .35)}"/>`;
+    }
+    let sucre = "";
+    for (let i = 0; i < 40; i++) { const a = R() * Math.PI * 2, d = .5 + R() * .4; sucre += `<circle cx="${f(50 + Math.cos(a) * 36 * d)}" cy="${f(48 + Math.sin(a) * 26 * d)}" r="${f(.35 + R() * .5)}" fill="#fff" opacity=".9"/>`; }
+    return `<ellipse cx="50" cy="84" rx="40" ry="7" fill="#000" opacity=".18" filter="url(#f-flou2)"/>
+      <g filter="url(#f-ombre)"><path d="${ext} ${int}" fill-rule="evenodd" fill="url(#g-sfenj)" filter="url(#f-grain)"/></g>
+      ${bulles}
+      <path d="${int}" fill="none" stroke="#6a3410" stroke-width="2.4" opacity=".55" filter="url(#f-flou)"/>
+      <path d="M22 38 Q34 24 52 23" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".45"/>
+      <path d="M70 30 Q78 36 82 46" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".3"/>
+      ${sucre}`;
+  };
+
+  const svg = (corps, label) => `<svg viewBox="0 0 100 100" role="img" aria-label="${label}">${corps}</svg>`;
+  const illus = {
+    knacke1: () => svg(knacke(26, 18, -8, 1), "Biscotte croustillante beurrée"),
+    knacke2: () => svg(knacke(10, 22, -14, 1) + knacke(42, 12, 9, 2), "Deux biscottes croustillantes beurrées"),
+    steak: () => svg(steak(), "Steak grillé"),
+    rizBeurre: () => svg(riz(true), "Bol de riz avec une noisette de beurre"),
+    riz: () => svg(riz(false), "Bol de riz"),
+    croissant: () => svg(croissant(), "Croissant"),
+    msemen: () => svg(msemen(), "Msemen"),
+    sfenj: () => svg(sfenj(), "Sfenj")
+  };
+
+  // ---------- Données ----------
+  // aliment, illustration, portion, kcal, protéines, glucides, lipides, vérifié
   const aliments = [
     ["Tartine beurre sur biscotte Crisp Crops", "knacke1", "1 biscotte + ~5 g beurre", "~65", "0,7", "5,2", "4,8", false],
     ["2 tartines beurre sur Crisp Crops", "knacke2", "2 biscottes + ~10 g beurre", "~135", "1,4", "10,4", "9,6", false],
-    ["Steak, taille normale", "🥩", "~150 g", "~295", "~40", "~0", "~15", false],
-    ["Riz cuit avec une noisette de beurre", "🍚", "~200 g + ~5 g beurre", "~290", "~5", "~56", "~5", false],
-    ["Riz cuit sans beurre", "🍚", "~200 g", "~250", "~5", "~56", "~1", false],
-    ["Croissant au beurre", "🥐", "~60 g", "~255", "~5", "~27", "", false]
+    ["Steak, taille normale", "steak", "~150 g", "~295", "~40", "~0", "~15", false],
+    ["Riz cuit avec une noisette de beurre", "rizBeurre", "~200 g + ~5 g beurre", "~290", "~5", "~56", "~5", false],
+    ["Riz cuit sans beurre", "riz", "~200 g", "~250", "~5", "~56", "~1", false],
+    ["Croissant au beurre", "croissant", "~60 g", "~255", "~5", "~27", "", false],
+    ["Msemen (crêpe feuilletée)", "msemen", "1 pièce (~75 g)", "~250", "~4,3", "~30", "~12", false],
+    ["Sfenj (beignet)", "sfenj", "1 beignet (~60 g)", "~220", "~3,5", "~27", "~11", false]
   ];
-  // Illustration : biscotte suédoise croustillante (type knäckebröd) tartinée de beurre
-  const knacke = (x, y, r) => {
-    let trous = "";
-    for (let i = 0; i < 6; i++) for (let j = 0; j < 9; j++)
-      trous += `<circle cx="${8 + i * 7.6 + (j % 2) * 3.8}" cy="${7 + j * 6.4}" r="1.25"/>`;
-    return `<g transform="translate(${x} ${y}) rotate(${r} 25 31)">
-      <rect x="2" y="3" width="50" height="62" rx="5" fill="#000" opacity=".12"/>
-      <rect x="0" y="0" width="50" height="62" rx="5" fill="#c98a3e"/>
-      <rect x="2" y="2" width="46" height="58" rx="4" fill="#dda45a"/>
-      <g fill="#a86a28" opacity=".55">${trous}</g>
-      <path d="M4 7 C9 4,15 8,21 5 S33 4,38 7 S46 6,46 11 L46 33 C41 36,37 31,31 35 S20 33,15 37 S6 34,4 31 Z" fill="#fbe7a1"/>
-      <path d="M4 7 C9 4,15 8,21 5 S33 4,38 7 S46 6,46 11 L46 33 C41 36,37 31,31 35 S20 33,15 37 S6 34,4 31 Z" fill="none" stroke="#e9c96a" stroke-width="1"/>
-      <path d="M9 12 C15 10,22 13,28 11" stroke="#fff8d6" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-      <path d="M12 22 C18 20,25 23,33 20" stroke="#fff8d6" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".8"/>
-      <ellipse cx="36" cy="26" rx="5" ry="3" fill="#fff3c2"/>
-    </g>`;
+  const couleurs = {
+    knacke1: ["#fbeed9", "#c98a3e"], knacke2: ["#fbeed9", "#c98a3e"], steak: ["#fbe3e1", "#a8361f"],
+    rizBeurre: ["#e9f0f8", "#3f6fb5"], riz: ["#e9f0f8", "#3f6fb5"], croissant: ["#fdf0d6", "#d98f2b"],
+    msemen: ["#fcefd6", "#c98a3c"], sfenj: ["#fbe9d2", "#b06b25"]
   };
-  const illus = {
-    "knacke1": `<svg viewBox="0 0 76 76" role="img" aria-label="Biscotte croustillante beurrée">${knacke(13, 6, -6)}</svg>`,
-    "knacke2": `<svg viewBox="0 0 76 76" role="img" aria-label="Deux biscottes croustillantes beurrées">${knacke(2, 10, -12)}${knacke(21, 7, 7)}</svg>`
-  };
+
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
   const g = v => v === "" ? "—" : esc(v) + " g";
-  const num = v => parseFloat(String(v).replace("~","").replace(",", ".")) || 0;
+  const num = v => parseFloat(String(v).replace("~", "").replace(",", ".")) || 0;
   const barre = (p, gl, l) => {
     const k = [num(p) * 4, num(gl) * 4, num(l) * 9], t = k[0] + k[1] + k[2] || 1;
-    return `<div class="barre" aria-hidden="true">${["p","gl","l"].map((c, i) => `<i class="${c}" style="width:${(k[i] / t * 100).toFixed(1)}%"></i>`).join("")}</div>`;
+    return `<div class="barre" aria-hidden="true">${["p", "gl", "l"].map((c, i) => `<i class="${c}" style="width:${(k[i] / t * 100).toFixed(1)}%"></i>`).join("")}</div>`;
   };
-  document.getElementById("grille").innerHTML = aliments.map(([nom, pic, portion, kcal, p, gl, l, ok]) => `
-    <article class="carte" style="--teinte:${(couleurs[pic]||["#fdeee3"])[0]};--accent:${(couleurs[pic]||[0,"#e36414"])[1]}">
-      ${illus[pic] ? `<div class="pic ill">${illus[pic]}</div>` : `<div class="pic${[...pic].length > 1 ? " duo" : ""}" aria-hidden="true">${esc(pic)}</div>`}
+
+  document.getElementById("bandeau").innerHTML = ["knacke1", "steak", "riz", "croissant", "msemen", "sfenj"].map(k => `<span>${illus[k]()}</span>`).join("");
+
+  document.getElementById("grille").innerHTML = aliments.map(([nom, pic, portion, kcal, p, gl, l, ok]) => {
+    const [teinte, accent] = couleurs[pic] || ["#fdeee3", "#e36414"];
+    return `
+    <article class="carte" style="--teinte:${teinte};--accent:${accent}">
+      <div class="pic">${illus[pic] ? illus[pic]() : ""}</div>
       <div class="corps">
         <h2 class="nom">${esc(nom)}</h2>
         <p class="portion">${esc(portion)} · <span class="badge${ok ? "" : " est"}">${ok ? "vérifié" : "estimation"}</span></p>
@@ -146,7 +318,8 @@ footer ul{margin:6px 0 0;padding-left:20px}
         </div>
         ${[p, gl, l].includes("") ? "" : barre(p, gl, l)}
       </div>
-    </article>`).join("");
+    </article>`;
+  }).join("");
 }
 </script>
 </body>
